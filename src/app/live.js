@@ -14,7 +14,8 @@ export function useLive() {
     const refetch = (...tags) => dispatch(api.util.invalidateTags(tags));
     const socket = io(import.meta.env.VITE_SOCKET_URL || undefined, {
       auth: (cb) => cb({ token: store.getState().auth.accessToken }),
-      transports: ["websocket"],
+      transports: ["websocket", "polling"],
+      tryAllTransports: true,
     });
     socket.on("gate:state", () => refetch("Gate", "Devices"));
     socket.on("access:new", () => refetch("Events"));
