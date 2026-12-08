@@ -1,0 +1,44 @@
+:root {
+  --emerald-deep: #0b2a1e;
+  --emerald: #14573d;
+  --emerald-light: #17573d;
+  --bar: #06130d;
+  --page-dark: #07140e;
+  --input-border: #2e7a58;
+
+  --gold: #d4a64a;
+  --gold-light: #f0cf82;
+  --gold-dark: #b8862b;
+  --gold-grad: radial-gradient(
+    circle at 35% 30%,
+    var(--gold-light),
+    var(--gold-dark)
+  );
+
+  --cream: #f5ebd3;
+  --muted: #cbd9cf;
+  --muted-2: #9db5a6;
+
+  --success: #5be08f;
+  --success-dark: #2e9e6a;
+  --danger: #e5484d;
+  --danger-light: #f0a0a0;
+  --warning: #ffc266;
+
+  --src-app: #2e9e6a;
+  --src-button: #3b82f6;
+  --src-manual: #e5484d;
+  --src-invite: #d4a64a;
+  --src-sensor: #8a958f;
+  --src-alert: #f08a3c;
+  --src-device: #8a958f;
+
+  --card-bg: rgba(0, 0, 0, 0.28);
+  --card-border: rgba(212, 166, 74, 0.24);
+  --r-card: 18px;
+  --r-btn: 14px;
+  --r-btn-sm: 12px;
+  --r-pill: 99px;
+
+  --font: "Cairo", system-ui, sans-serif;
+}

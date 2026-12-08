@@ -1,0 +1,46 @@
+.auth-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: radial-gradient(circle at 50% 25%, var(--emerald-light) 0%, var(--emerald-deep) 60%, var(--page-dark) 100%);
+  position: relative;
+}
+.auth-lang { position: absolute; top: 16px; inset-inline-end: 16px; }
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 32px 24px;
+  border-radius: var(--r-card);
+  border: 1px solid rgba(212, 166, 74, 0.45);
+  background: linear-gradient(160deg, rgba(15, 46, 33, 0.92), rgba(10, 29, 21, 0.92));
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(212, 166, 74, 0.08);
+  text-align: center;
+}
+.auth-logo { width: 88px; height: 88px; border-radius: 50%; border: 2px solid var(--gold); box-shadow: 0 0 30px rgba(212, 166, 74, 0.35); margin-bottom: 6px; }
+.auth-title { margin: 18px 0 8px; font-size: 22px; font-weight: 800; }
+.auth-form { width: 100%; display: flex; flex-direction: column; gap: 12px; text-align: start; }
+.auth-form label { font-size: 13px; color: var(--muted); }
+.auth-form .btn { width: 100%; }
+.auth-form .btn:disabled { opacity: 0.6; cursor: default; }
+.auth-error { color: var(--danger-light); font-size: 14px; min-height: 20px; text-align: center; }
+.auth-links { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+
+.code-boxes { display: flex; gap: 8px; justify-content: center; }
+.code-box {
+  width: 46px; height: 56px; text-align: center; font-size: 24px; font-weight: 800;
+  border-radius: var(--r-btn-sm); border: 1px solid var(--input-border); background: var(--emerald-deep); color: var(--cream);
+}
+.code-box:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 0 3px rgba(212, 166, 74, 0.25); }
+.code-boxes-wrap.error .code-box { border-color: var(--danger); }
+@media (max-width: 380px) { .code-box { width: 40px; height: 50px; font-size: 20px; } }
+
+.splash { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--page-dark); }
+.splash img { width: 72px; height: 72px; border-radius: 50%; animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.4; } }

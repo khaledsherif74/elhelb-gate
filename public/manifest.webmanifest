@@ -1,0 +1,11 @@
+{
+  "name": "ELHELB GATE",
+  "short_name": "ELHELB GATE",
+  "start_url": "/",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#07140E",
+  "theme_color": "#0B2A1E",
+  "icons": [{ "src": "/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}

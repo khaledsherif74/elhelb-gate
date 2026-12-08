@@ -1,0 +1,149 @@
+@import "./tokens.css";
+@import "./gate.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  min-height: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--cream);
+  background: var(--page-dark);
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-card);
+  padding: 16px;
+}
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+.gold {
+  color: var(--gold);
+}
+.btn {
+  height: 48px;
+  border: 0;
+  border-radius: var(--r-btn);
+  background: var(--gold);
+  color: var(--emerald-deep);
+  font-weight: 800;
+  font-size: 16px;
+  padding: 0 18px;
+}
+.btn2 {
+  height: 44px;
+  border: 1px solid var(--gold);
+  border-radius: var(--r-btn-sm);
+  background: transparent;
+  color: var(--gold);
+  font-weight: 600;
+  padding: 0 14px;
+}
+.inp {
+  height: 46px;
+  width: 100%;
+  border: 1px solid var(--input-border);
+  border-radius: var(--r-btn-sm);
+  background: var(--emerald-deep);
+  color: var(--cream);
+  padding: 0 14px;
+  font-size: 15px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--gold);
+}
+.brand-name {
+  color: var(--gold);
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.1;
+}
+.brand-sub {
+  color: var(--muted-2);
+  font-size: 11px;
+}
+
+.icon-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-btn.active {
+  background: rgba(212, 166, 74, 0.15);
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--emerald);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+.lang-btn {
+  height: 36px;
+  min-width: 44px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.placeholder h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
