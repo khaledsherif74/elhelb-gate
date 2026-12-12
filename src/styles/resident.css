@@ -2,10 +2,9 @@
   min-height: 100vh;
   min-height: 100dvh;
   background: radial-gradient(
-    circle at 50% 20%,
-    var(--emerald-light) 0%,
-    var(--emerald-deep) 60%,
-    var(--page-dark) 100%
+    circle at 50% 0%,
+    var(--surface) 0%,
+    var(--page-dark) 70%
   );
   background-attachment: fixed;
 }
@@ -19,6 +18,9 @@
   justify-content: space-between;
   gap: 16px;
   padding: 14px 20px;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-line);
+  color: var(--nav-ink);
 }
 .res-tabs {
   display: none;
@@ -63,7 +65,8 @@
   inset: 0;
   background: var(--bar);
   border-radius: 24px 24px 0 0;
-  border-top: 1px solid rgba(212, 166, 74, 0.3);
+  border-top: 1px solid var(--nav-line);
+  box-shadow: 0 -6px 24px rgb(var(--shadow-rgb) / 0.08);
   -webkit-mask: radial-gradient(
     circle at var(--notch-x) 0,
     transparent 37px,
@@ -88,7 +91,7 @@
   flex: 1;
   position: relative;
   height: 100%;
-  color: var(--muted-2);
+  color: var(--nav-muted);
 }
 .bnav-ic {
   position: absolute;
@@ -112,7 +115,7 @@
   font-size: 12px;
 }
 .bnav-tab.active {
-  color: var(--gold);
+  color: var(--nav-gold);
   font-weight: 800;
 }
 .bnav-tab.active .bnav-ic {
@@ -121,8 +124,8 @@
   height: 56px;
   margin-left: -28px;
   background: var(--gold-grad);
-  color: var(--emerald-deep);
-  box-shadow: 0 0 22px rgba(212, 166, 74, 0.5);
+  color: var(--on-accent);
+  box-shadow: 0 0 22px rgb(var(--accent-rgb) / 0.45);
 }
 
 @media (min-width: 768px) {
@@ -130,9 +133,8 @@
     display: none;
   }
   .res-top {
-    background: rgba(7, 20, 14, 0.82);
-    border-bottom: 1px solid rgba(212, 166, 74, 0.3);
-    backdrop-filter: blur(8px);
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--nav-line);
   }
   .res-tabs {
     display: flex;
@@ -147,14 +149,18 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: var(--muted-2);
+    color: var(--nav-muted);
     font-weight: 600;
     border-bottom: 2px solid transparent;
   }
+  .res-tab:hover {
+    background: var(--nav-hover);
+    color: var(--nav-ink);
+  }
   .res-tab.active {
-    color: var(--gold);
-    background: rgba(20, 87, 61, 0.55);
-    border-bottom-color: var(--gold);
+    color: #fff;
+    background: var(--nav-active);
+    border-bottom-color: var(--nav-gold);
   }
   .res-main {
     padding: 24px 20px 40px;

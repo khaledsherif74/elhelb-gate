@@ -4,7 +4,11 @@ import { useSelector } from "react-redux";
 import AuthCard, { errorText } from "../../components/AuthCard";
 import CodeBoxes from "../../components/CodeBoxes";
 import { homeFor } from "../../components/RequireAuth";
-import { useRequestOtpMutation, useVerifyOtpMutation } from "../../app/api";
+import {
+  useLoginMutation,
+  useRequestOtpMutation,
+  useVerifyOtpMutation,
+} from "../../app/api";
 import { useT } from "../../app/i18n";
 
 export default function ResidentLogin() {
@@ -12,9 +16,12 @@ export default function ResidentLogin() {
   const user = useSelector((s) => s.auth.user);
   const navigate = useNavigate();
   const from = useLocation().state?.from || "/";
+  const [login, log] = useLoginMutation();
   const [requestOtp, req] = useRequestOtpMutation();
   const [verifyOtp, ver] = useVerifyOtpMutation();
+  const [forgot, setForgot] = useState(false);
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [meta, setMeta] = useState(null);
   const [code, setCode] = useState("");
   const [left, setLeft] = useState(0);
@@ -27,6 +34,24 @@ export default function ResidentLogin() {
   }, [left]);
 
   if (user) return <Navigate to={homeFor(user.role)} replace />;
+
+  const signIn = async (e) => {
+    e.preventDefault();
+    setError("");
+    try {
+      await login({ email: email.trim(), password }).unwrap();
+      navigate(from, { replace: true });
+    } catch (err) {
+      setPassword("");
+      setError(
+        errorText(t, err, {
+          400: "invalidCredentials",
+          401: "invalidCredentials",
+          403: "suspended",
+        }),
+      );
+    }
+  };
 
   const send = async (e) => {
     e?.preventDefault();
@@ -47,17 +72,80 @@ export default function ResidentLogin() {
     setError("");
     try {
       await verifyOtp({ email: email.trim(), code: value }).unwrap();
-      navigate(from, { replace: true });
+      navigate("/set-password", {
+        replace: true,
+        state: { from, forgot: true },
+      });
     } catch (err) {
       setCode("");
       setError(errorText(t, err, { 400: "codeInvalid" }));
     }
   };
 
+  const backToPassword = () => {
+    setForgot(false);
+    setMeta(null);
+    setCode("");
+    setError("");
+  };
+
+  if (!forgot) {
+    return (
+      <AuthCard title={t("loginTitle")}>
+        <form className="auth-form" onSubmit={signIn}>
+          <label htmlFor="email">{t("email")}</label>
+          <input
+            id="email"
+            className="inp"
+            type="email"
+            dir="ltr"
+            autoComplete="username"
+            required
+            autoFocus
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <label htmlFor="password">{t("password")}</label>
+          <input
+            id="password"
+            className="inp"
+            type="password"
+            dir="ltr"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <div className="auth-error" role="alert">
+            {error}
+          </div>
+          <button className="btn" disabled={log.isLoading}>
+            {log.isLoading ? t("loading") : t("signIn")}
+          </button>
+          <div className="auth-links">
+            <button
+              type="button"
+              className="link-btn"
+              onClick={() => {
+                setForgot(true);
+                setError("");
+              }}
+            >
+              {t("forgotPassword")}
+            </button>
+          </div>
+        </form>
+      </AuthCard>
+    );
+  }
+
   return (
-    <AuthCard title={t("loginTitle")}>
+    <AuthCard title={t("forgotTitle")}>
       {!meta ? (
         <form className="auth-form" onSubmit={send}>
+          <p className="muted" style={{ textAlign: "center", margin: 0 }}>
+            {t("forgotHint")}
+          </p>
           <label htmlFor="email">{t("email")}</label>
           <input
             id="email"
@@ -76,6 +164,11 @@ export default function ResidentLogin() {
           <button className="btn" disabled={req.isLoading}>
             {req.isLoading ? t("loading") : t("sendCode")}
           </button>
+          <div className="auth-links">
+            <button type="button" className="link-btn" onClick={backToPassword}>
+              {t("backToLogin")}
+            </button>
+          </div>
         </form>
       ) : (
         <form

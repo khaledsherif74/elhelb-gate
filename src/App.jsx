@@ -11,9 +11,9 @@ import OverviewPage from "./areas/admin/OverviewPage";
 import DevicesPage from "./areas/admin/DevicesPage";
 import BuildingsPage from "./areas/admin/BuildingsPage";
 import ResidentsPage from "./areas/admin/ResidentsPage";
-import FamilyPage from "./areas/resident/FamilyPage";
 import ActivatePage from "./areas/resident/ActivatePage";
-import InvitesPage from "./areas/resident/InvitesPage";
+import InvitesFamilyPage from "./areas/resident/InvitesFamilyPage";
+import SetPasswordPage from "./areas/resident/SetPasswordPage";
 import GuestPage from "./areas/resident/GuestPage";
 import InvitationsPage from "./areas/admin/InvitationsPage";
 import LogsPage from "./areas/admin/LogsPage";
@@ -35,6 +35,14 @@ const router = createBrowserRouter([
   { path: "/login", element: <ResidentLogin /> },
   { path: "/admin/login", element: <AdminLogin /> },
   { path: "/activate", element: <ActivatePage /> },
+  {
+    path: "/set-password",
+    element: (
+      <RequireAuth roles={RESIDENT_ROLES} loginPath="/login">
+        <SetPasswordPage />
+      </RequireAuth>
+    ),
+  },
   { path: "/i/:token", element: <GuestPage /> },
   {
     path: "/",
@@ -45,10 +53,29 @@ const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: <HomePage /> },
-      { path: "invites", element: <InvitesPage /> },
-      { path: "family", element: <FamilyPage /> },
+      // Family members only get Home and Account; the main resident also gets
+      // the merged invites + family page and the notifications page.
+      {
+        path: "invites",
+        element: (
+          <RequireAuth roles={["RESIDENT"]} loginPath="/login">
+            <InvitesFamilyPage />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: "family",
+        element: <Navigate to="/invites?tab=family" replace />,
+      },
       { path: "account", element: <AccountPage /> },
-      { path: "notifications", element: <NotificationsPage /> },
+      {
+        path: "notifications",
+        element: (
+          <RequireAuth roles={["RESIDENT"]} loginPath="/login">
+            <NotificationsPage />
+          </RequireAuth>
+        ),
+      },
     ],
   },
   {

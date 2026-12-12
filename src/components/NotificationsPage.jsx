@@ -1,4 +1,3 @@
-import { Link } from "react-router";
 import {
   useGetNotificationsQuery,
   useReadNotificationMutation,
@@ -14,7 +13,7 @@ const SEVERITY = {
 };
 
 export default function NotificationsPage() {
-  const { t, lang, area } = useT();
+  const { t, lang } = useT();
   const { data, isLoading } = useGetNotificationsQuery();
   const [read] = useReadNotificationMutation();
   const [readAll, { isLoading: clearing }] = useReadAllNotificationsMutation();
@@ -25,11 +24,6 @@ export default function NotificationsPage() {
     <section className="card notif-page">
       <div className="fam-head">
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          {area === "resident" && (
-            <Link className="link-btn" to="/">
-              {lang === "ar" ? "→" : "←"} {t("back")}
-            </Link>
-          )}
           <h1 className="page-title">{t("notifications")}</h1>
           {data.unread > 0 && (
             <span className="pill pill-gold">

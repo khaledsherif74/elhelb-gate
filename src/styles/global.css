@@ -32,7 +32,7 @@ a {
   text-decoration: none;
 }
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--emerald);
   outline-offset: 2px;
 }
 
@@ -41,20 +41,21 @@ a {
   border: 1px solid var(--card-border);
   border-radius: var(--r-card);
   padding: 16px;
+  box-shadow: var(--shadow-card);
 }
 .muted {
   color: var(--muted);
   font-size: 13px;
 }
 .gold {
-  color: var(--gold);
+  color: var(--gold-text);
 }
 .btn {
   height: 48px;
   border: 0;
   border-radius: var(--r-btn);
-  background: var(--gold);
-  color: var(--emerald-deep);
+  background: var(--emerald);
+  color: #fff;
   font-weight: 800;
   font-size: 16px;
   padding: 0 18px;
@@ -64,7 +65,7 @@ a {
   border: 1px solid var(--gold);
   border-radius: var(--r-btn-sm);
   background: transparent;
-  color: var(--gold);
+  color: var(--gold-text);
   font-weight: 600;
   padding: 0 14px;
 }
@@ -73,7 +74,7 @@ a {
   width: 100%;
   border: 1px solid var(--input-border);
   border-radius: var(--r-btn-sm);
-  background: var(--emerald-deep);
+  background: var(--surface);
   color: var(--cream);
   padding: 0 14px;
   font-size: 15px;
@@ -92,7 +93,7 @@ a {
   border: 1px solid var(--gold);
 }
 .brand-name {
-  color: var(--gold);
+  color: var(--emerald-ink);
   font-weight: 800;
   letter-spacing: 2px;
   line-height: 1.1;
@@ -109,19 +110,20 @@ a {
   border-radius: 50%;
   border: 1px solid var(--gold);
   background: transparent;
-  color: var(--gold);
+  color: var(--gold-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 .icon-btn.active {
-  background: rgba(212, 166, 74, 0.15);
+  background: rgb(var(--accent-rgb) / 0.15);
 }
 .avatar {
   width: 40px;
   height: 40px;
   border-radius: 50%;
   background: var(--emerald);
+  color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -146,4 +148,48 @@ a {
   margin: 0;
   font-size: 22px;
   font-weight: 800;
+}
+
+/* ---- Elements inside the green navigation ---- */
+.adm-top .brand-name,
+.res-top .brand-name {
+  color: var(--nav-ink);
+}
+.adm-top .brand-sub,
+.res-top .brand-sub {
+  color: var(--nav-muted);
+}
+.adm-top .brand-mark,
+.res-top .brand-mark {
+  border-color: var(--nav-gold);
+}
+.adm-top .icon-btn,
+.res-top .icon-btn {
+  border-color: var(--nav-line);
+  color: var(--nav-ink);
+}
+.adm-top .icon-btn:hover,
+.res-top .icon-btn:hover,
+.adm-top .icon-btn.active,
+.res-top .icon-btn.active {
+  background: var(--nav-active);
+}
+.adm-top .lang-btn,
+.res-top .lang-btn {
+  border-color: var(--nav-line);
+  color: var(--nav-ink);
+}
+.adm-top .lang-btn:hover,
+.res-top .lang-btn:hover {
+  background: var(--nav-hover);
+}
+.adm-top .avatar,
+.res-top .avatar {
+  background: var(--gold-soft);
+  color: var(--gold-text);
+}
+.adm-top :focus-visible,
+.res-top :focus-visible,
+.bnav :focus-visible {
+  outline-color: var(--nav-gold);
 }

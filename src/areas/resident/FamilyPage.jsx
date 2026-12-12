@@ -70,7 +70,7 @@ export default function FamilyPage() {
     <div className="row-wrap">
       <section className="main-panel fam">
         <div className="fam-head">
-          <h1 className="page-title">{t("family")}</h1>
+          <h2 className="page-title">{t("family")}</h2>
           <span className="pill pill-gold">
             {t("familyCount", { n: data.count, max: data.max })}
           </span>
@@ -107,7 +107,7 @@ export default function FamilyPage() {
                       {note}
                     </div>
                     <div className="fam-perms">
-                      {["invite", "log"].map((k) => (
+                      {["log"].map((k) => (
                         <label
                           key={k}
                           className={data.allowed[k] ? "" : "muted"}

@@ -1,44 +1,145 @@
 :root {
-  --emerald-deep: #0b2a1e;
-  --emerald: #14573d;
-  --emerald-light: #17573d;
-  --bar: #06130d;
-  --page-dark: #07140e;
-  --input-border: #2e7a58;
+  color-scheme: light;
 
-  --gold: #d4a64a;
-  --gold-light: #f0cf82;
-  --gold-dark: #b8862b;
+  --page-dark: #f5f7f4;
+  --surface: #ffffff;
+  --subtle: #f0f3ef;
+  --bar: #0f3d2c;
+  --line: #e3e7e2;
+  --line-strong: #cfd5cd;
+  --input-border: #cfd5cd;
+  --surface-rgb: 255 255 255;
+
+  --cream: #141c18;
+  --muted: #58665d;
+  --muted-2: #6b786f;
+  --faint: #6b786f;
+
+  --emerald: #1f7e57;
+  --emerald-hover: #1a6447;
+  --emerald-soft: #e4f4eb;
+  --emerald-ink: #165a3e;
+  --emerald-deep: #141c18;
+  --emerald-light: #f5f7f4;
+
+  --nav-bg: #0f3d2c;
+  --nav-line: #335a4b;
+  --nav-ink: #f0f6f2;
+  --nav-muted: #b4cdc1;
+  --nav-hover: rgb(255 255 255 / 0.08);
+  --nav-active: rgb(255 255 255 / 0.14);
+  --nav-gold: #e0b455;
+  --gate-green-light: #1d5a43;
+  --on-primary: #ffffff;
+  --primary-rgb: 31 126 87;
+
+  --gold: #c9962a;
+  --gold-light: #e0b455;
+  --gold-dark: #a67a1c;
+  --gold-soft: #fbf4e1;
+  --gold-text: #805a0c;
+  --on-accent: #141c18;
+  --accent-rgb: 201 150 42;
   --gold-grad: radial-gradient(
     circle at 35% 30%,
     var(--gold-light),
     var(--gold-dark)
   );
 
-  --cream: #f5ebd3;
-  --muted: #cbd9cf;
-  --muted-2: #9db5a6;
+  --success: #16804a;
+  --success-dark: #105c34;
+  --success-soft: #dff5e8;
+  --success-rgb: 22 128 74;
+  --warning: #d97706;
+  --warning-soft: #fef3d6;
+  --warning-fg: #854604;
+  --info: #2563eb;
+  --info-soft: #e0eafe;
+  --info-fg: #1e40af;
+  --danger: #c81e1e;
+  --danger-light: #991b1b;
+  --danger-soft: #fee2e2;
+  --danger-fg: #991b1b;
 
-  --success: #5be08f;
-  --success-dark: #2e9e6a;
-  --danger: #e5484d;
-  --danger-light: #f0a0a0;
-  --warning: #ffc266;
+  --src-app: #16804a;
+  --src-button: #2563eb;
+  --src-manual: #c81e1e;
+  --src-invite: #c9962a;
+  --src-sensor: #6b786f;
+  --src-alert: #d97706;
+  --src-device: #6b786f;
 
-  --src-app: #2e9e6a;
-  --src-button: #3b82f6;
-  --src-manual: #e5484d;
-  --src-invite: #d4a64a;
-  --src-sensor: #8a958f;
-  --src-alert: #f08a3c;
-  --src-device: #8a958f;
+  --card-bg: #ffffff;
+  --card-border: #e3e7e2;
+  --shadow-rgb: 16 24 20;
+  --shadow-card: 0 1px 2px rgb(16 24 20 / 0.06);
+  --shadow-md: 0 4px 12px rgb(16 24 20 / 0.08), 0 1px 3px rgb(16 24 20 / 0.06);
+  --shadow-overlay: 0 24px 48px -12px rgb(16 24 20 / 0.28);
 
-  --card-bg: rgba(0, 0, 0, 0.28);
-  --card-border: rgba(212, 166, 74, 0.24);
-  --r-card: 18px;
-  --r-btn: 14px;
-  --r-btn-sm: 12px;
+  --r-card: 12px;
+  --r-btn: 12px;
+  --r-btn-sm: 8px;
   --r-pill: 99px;
 
   --font: "Cairo", system-ui, sans-serif;
+}
+
+:root[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  --page-dark: #0b0f0d;
+  --surface: #131916;
+  --subtle: #1b221e;
+  --bar: #0c2f22;
+  --line: #262f2a;
+  --line-strong: #37423c;
+  --input-border: #37423c;
+  --surface-rgb: 19 25 22;
+
+  --cream: #ebf1ed;
+  --muted: #9eaca3;
+  --muted-2: #7c8a81;
+  --faint: #7c8a81;
+
+  --emerald: #1f7e57;
+  --emerald-hover: #186c4b;
+  --emerald-soft: #153125;
+  --emerald-ink: #75d2a5;
+  --emerald-deep: #ebf1ed;
+  --emerald-light: #0b0f0d;
+  --nav-bg: #0c2f22;
+  --nav-line: #2a4a3d;
+
+  --gold-soft: #2e2612;
+  --gold-text: #e8be60;
+
+  --success: #34d399;
+  --success-dark: #1f9d6e;
+  --success-soft: #113425;
+  --success-rgb: 52 211 153;
+  --warning: #f59e0b;
+  --warning-soft: #38280c;
+  --warning-fg: #fcd34d;
+  --info: #60a5fa;
+  --info-soft: #142442;
+  --info-fg: #93c5fd;
+  --danger: #f87171;
+  --danger-light: #fca5a5;
+  --danger-soft: #401616;
+  --danger-fg: #fca5a5;
+
+  --src-app: #34d399;
+  --src-button: #60a5fa;
+  --src-manual: #f87171;
+  --src-sensor: #7c8a81;
+  --src-alert: #f59e0b;
+  --src-device: #7c8a81;
+
+  --card-bg: #131916;
+  --card-border: #262f2a;
+  --shadow-rgb: 0 0 0;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.4), 0 1px 3px rgb(0 0 0 / 0.3);
+  --shadow-overlay: 0 24px 48px -12px rgb(0 0 0 / 0.7);
 }

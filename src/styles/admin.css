@@ -2,15 +2,15 @@
   min-height: 100vh;
   background: radial-gradient(
     ellipse at 20% 0%,
-    #12402c 0%,
+    var(--surface) 0%,
     var(--page-dark) 55%
   );
   background-attachment: fixed;
 }
 .adm .card {
-  background: linear-gradient(160deg, #0f2e21, #0a1d15);
-  border-color: rgba(212, 166, 74, 0.26);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: 0 8px 30px rgb(var(--shadow-rgb) / 0.08);
   padding: 20px;
 }
 .adm-top {
@@ -22,9 +22,9 @@
   gap: 18px;
   flex-wrap: wrap;
   padding: 12px 28px;
-  background: rgba(7, 20, 14, 0.82);
-  border-bottom: 1px solid rgba(212, 166, 74, 0.3);
-  backdrop-filter: blur(8px);
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-line);
+  color: var(--nav-ink);
 }
 .adm-tabs {
   display: flex;
@@ -39,15 +39,22 @@
   border-radius: 10px;
   display: inline-flex;
   align-items: center;
-  color: var(--muted-2);
+  color: var(--nav-muted);
   font-weight: 600;
   font-size: 14px;
   border-bottom: 2px solid transparent;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.adm-tab:hover {
+  background: var(--nav-hover);
+  color: var(--nav-ink);
 }
 .adm-tab.active {
-  color: var(--gold);
-  background: rgba(20, 87, 61, 0.55);
-  border-bottom-color: var(--gold);
+  color: #fff;
+  background: var(--nav-active);
+  border-bottom-color: var(--nav-gold);
 }
 .adm-actions {
   display: flex;
@@ -58,9 +65,9 @@
   height: 32px;
   padding: 0 12px;
   border-radius: var(--r-pill);
-  background: #0f2e21;
-  border: 1px solid #1f5a40;
-  color: var(--cream);
+  background: var(--nav-hover);
+  border: 1px solid var(--nav-line);
+  color: var(--nav-ink);
   font-size: 13px;
 }
 .adm-main {
@@ -127,7 +134,7 @@
     flex-direction: column;
     gap: 2px;
     padding-top: 6px;
-    border-top: 1px solid rgba(212, 166, 74, 0.2);
+    border-top: 1px solid var(--nav-line);
   }
   .adm-top.menu-open .adm-tabs {
     display: flex;

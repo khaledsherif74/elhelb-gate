@@ -83,6 +83,10 @@ export const api = createApi({
       query: (body) => ({ url: "/auth/otp/verify", method: "POST", body }),
       onQueryStarted: storeSession,
     }),
+    login: b.mutation({
+      query: (body) => ({ url: "/auth/login", method: "POST", body }),
+      onQueryStarted: storeSession,
+    }),
     adminLogin: b.mutation({
       query: (body) => ({ url: "/auth/admin/login", method: "POST", body }),
       onQueryStarted: storeSession,
@@ -408,6 +412,7 @@ export const {
   useGetHealthQuery,
   useRequestOtpMutation,
   useVerifyOtpMutation,
+  useLoginMutation,
   useAdminLoginMutation,
   useLogoutMutation,
   useUpdateProfileMutation,
